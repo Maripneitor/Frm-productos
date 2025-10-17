@@ -48,7 +48,7 @@ body {
   border: none;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #718096;
+  color: #9215f8;
   cursor: pointer;
   transition: all 0.3s ease;
   border-bottom: 3px solid transparent;
@@ -122,11 +122,11 @@ body {
 
 .form-input {
   padding: 14px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #2863b1;
   border-radius: 8px;
   font-size: 1rem;
   transition: all 0.3s ease;
-  background: white;
+  background: rgb(119, 69, 255);
   width: 100%;
   font-family: inherit;
 }

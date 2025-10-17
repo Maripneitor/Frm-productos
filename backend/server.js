@@ -49,7 +49,7 @@ let nextCategoryId = 5;
 app.get('/api', (req, res) => {
   res.json({
     success: true,
-    message: '🚀 API de Sistema de Productos funcionando correctamente',
+    message: 'API de Sistema de Productos funcionando correctamente',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
     endpoints: {
@@ -155,7 +155,7 @@ app.post('/api/products', (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: '✅ Producto creado exitosamente',
+      message: 'Producto creado exitosamente',
       product: newProduct
     });
 
@@ -200,7 +200,7 @@ app.put('/api/products/:id', (req, res) => {
 
     res.json({
       success: true,
-      message: '✅ Producto actualizado exitosamente',
+      message: 'Producto actualizado exitosamente',
       product: products[productIndex]
     });
 
@@ -229,7 +229,7 @@ app.delete('/api/products/:id', (req, res) => {
 
     res.json({
       success: true,
-      message: '✅ Producto eliminado exitosamente',
+      message: 'Producto eliminado exitosamente',
       product: deletedProduct
     });
 
@@ -328,7 +328,7 @@ app.post('/api/categories', (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: '✅ Categoría creada exitosamente',
+      message: 'Categoría creada exitosamente',
       category: newCategory
     });
 
@@ -384,7 +384,7 @@ app.put('/api/categories/:id', (req, res) => {
 
     res.json({
       success: true,
-      message: '✅ Categoría actualizada exitosamente',
+      message: 'Categoría actualizada exitosamente',
       category: categories[categoryIndex]
     });
 
@@ -426,7 +426,7 @@ app.delete('/api/categories/:id', (req, res) => {
 
     res.json({
       success: true,
-      message: '✅ Categoría eliminada exitosamente',
+      message: 'Categoría eliminada exitosamente',
       category: deletedCategory
     });
 
@@ -439,7 +439,7 @@ app.delete('/api/categories/:id', (req, res) => {
 });
 
 // 4. MANEJO DE RUTAS NO ENCONTRADAS
-app.use('/api/*', (req, res) => {
+app.use('/api', (req, res) => { 
   res.status(404).json({
     success: false,
     message: `Ruta no encontrada: ${req.method} ${req.originalUrl}`
@@ -449,13 +449,13 @@ app.use('/api/*', (req, res) => {
 // 5. INICIAR SERVIDOR
 app.listen(PORT, () => {
   console.log('=' .repeat(50));
-  console.log('🚀 SERVIDOR INICIADO CORRECTAMENTE');
+  console.log('SERVIDOR INICIADO CORRECTAMENTE');
   console.log('=' .repeat(50));
-  console.log(`📍 URL: http://localhost:${PORT}`);
-  console.log(`📊 Productos iniciales: ${products.length}`);
-  console.log(`🏷️ Categorías iniciales: ${categories.length}`);
+  console.log(`URL: http://localhost:${PORT}`);
+  console.log(`Productos iniciales: ${products.length}`);
+  console.log(`Categorías iniciales: ${categories.length}`);
   console.log('');
-  console.log('📋 ENDPOINTS DISPONIBLES:');
+  console.log('ENDPOINTS DISPONIBLES:');
   console.log('   GET  /api              - Health Check');
   console.log('   GET  /api/products     - Obtener productos');
   console.log('   POST /api/products     - Crear producto');
@@ -463,3 +463,6 @@ app.listen(PORT, () => {
   console.log('   POST /api/categories   - Crear categoría');
   console.log('=' .repeat(50));
 });
+
+// Exportar la app para uso en tests o módulos externos
+export default app;

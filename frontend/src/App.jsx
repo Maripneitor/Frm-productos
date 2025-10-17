@@ -181,7 +181,7 @@ function App() {
   };
 
   const handleDeleteCategory = async (categoryId) => {
-    if (window.confirm('¿Estás seguro de que quieres eliminar esta categoría?')) {
+    if (window.confirm('Estas seguro de que quieres eliminar esta categoría?')) {
       try {
         await axios.delete(`http://localhost:5000/api/categories/${categoryId}`);
         setMessage('Categoría eliminada exitosamente');
@@ -220,20 +220,20 @@ function App() {
   return (
     <div className="app">
       <div className="container">
-        <h1 className="app-title">🏪 Sistema de Productos</h1>
+        <h1 className="app-title">Sistema de Productos</h1>
         
         <div className="tabs">
           <button 
             className={`tab-button ${activeTab === 'products' ? 'active' : ''}`}
             onClick={() => setActiveTab('products')}
           >
-            📦 Productos
+            Productos
           </button>
           <button 
             className={`tab-button ${activeTab === 'categories' ? 'active' : ''}`}
             onClick={() => setActiveTab('categories')}
           >
-            🏷️ Categorías
+            Categorías
           </button>
         </div>
 
@@ -243,7 +243,7 @@ function App() {
               <div className="form-column">
                 <div className="form-card">
                   <h2 className="form-title">
-                    {editingProduct ? '✏️ Editar Producto' : '➕ Nuevo Producto'}
+                    {editingProduct ? 'Editar Producto' : 'Nuevo Producto'}
                   </h2>
                   
                   <form onSubmit={handleProductSubmit} className="product-form">
@@ -323,7 +323,7 @@ function App() {
 
                     <div className="form-actions">
                       <button type="submit" className="btn btn-primary">
-                        {editingProduct ? '🔄 Actualizar' : '✅ Registrar Producto'}
+                        {editingProduct ? 'Actualizar' : 'Registrar Producto'}
                       </button>
                       {editingProduct && (
                         <button 
@@ -331,7 +331,7 @@ function App() {
                           className="btn btn-secondary"
                           onClick={handleCancelEdit}
                         >
-                          ❌ Cancelar
+                          Cancelar
                         </button>
                       )}
                     </div>
@@ -342,7 +342,7 @@ function App() {
               <div className="content-column">
                 <div className="content-card">
                   <div className="section-header">
-                    <h2 className="section-title">📋 Lista de Productos</h2>
+                    <h2 className="section-title">Lista de Productos</h2>
                     <span className="items-counter">({products.length})</span>
                   </div>
                   
@@ -375,7 +375,7 @@ function App() {
                             className="btn btn-edit"
                             onClick={() => handleEditProduct(product)}
                           >
-                            ✏️ Editar
+                            Editar
                           </button>
                         </div>
                       ))}
@@ -393,7 +393,7 @@ function App() {
               <div className="form-column">
                 <div className="form-card">
                   <h2 className="form-title">
-                    {editingCategory ? '✏️ Editar Categoría' : '➕ Nueva Categoría'}
+                    {editingCategory ? 'Editar Categoría' : 'Nueva Categoría'}
                   </h2>
                   
                   <form onSubmit={handleCategorySubmit} className="category-form">
@@ -413,7 +413,7 @@ function App() {
 
                     <div className="form-actions">
                       <button type="submit" className="btn btn-primary">
-                        {editingCategory ? '🔄 Actualizar' : '✅ Crear Categoría'}
+                        {editingCategory ? 'Actualizar' : 'Crear Categoría'}
                       </button>
                       {editingCategory && (
                         <button 
@@ -421,14 +421,14 @@ function App() {
                           className="btn btn-secondary"
                           onClick={handleCancelCategoryEdit}
                         >
-                          ❌ Cancelar
+                          Cancelar
                         </button>
                       )}
                     </div>
                   </form>
 
                   <div className="stats-section">
-                    <h3 className="stats-title">📊 Estadísticas</h3>
+                    <h3 className="stats-title">Estadísticas</h3>
                     <div className="stats-grid">
                       <div className="stat-card">
                         <span className="stat-number">{categories.length}</span>
@@ -446,7 +446,7 @@ function App() {
               <div className="content-column">
                 <div className="content-card">
                   <div className="section-header">
-                    <h2 className="section-title">🏷️ Todas las Categorías</h2>
+                    <h2 className="section-title">Todas las Categorías</h2>
                     <span className="items-counter">({categories.length})</span>
                   </div>
                   
@@ -474,14 +474,14 @@ function App() {
                                 onClick={() => handleEditCategory(category)}
                                 title="Editar categoría"
                               >
-                                ✏️
+                                Editar
                               </button>
                               <button 
                                 className="btn-icon btn-delete"
                                 onClick={() => handleDeleteCategory(category.id)}
                                 title="Eliminar categoría"
                               >
-                                🗑️
+                                Eliminar
                               </button>
                             </div>
                           </div>
